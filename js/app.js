@@ -542,7 +542,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     );
                     return;
                 }
-                const response = await fetch('https://formsubmit.co/ajax/afconstruccionesyservicios@gmail.com', {
+                const response = await fetch('https://formsubmit.co/ajax/contacto@afconstrucciones.ar', {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/json',
@@ -569,7 +569,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     quoteForm.reset();
                 } else if (result.message && result.message.toLowerCase().includes('activation')) {
                     showQuoteStatus(
-                        '¡Casi listo! Se envió un correo de activación por única vez a afconstruccionesyservicios@gmail.com. Hacé clic en "Activate Form" dentro de ese mail para habilitar los envíos directos.'
+                        '¡Casi listo! Se envió un correo de activación por única vez a contacto@afconstrucciones.ar. Hacé clic en "Activate Form" dentro de ese mail para habilitar los envíos directos.'
                     );
                 } else {
                     showQuoteStatus(
