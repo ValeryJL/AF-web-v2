@@ -543,15 +543,15 @@ document.addEventListener('DOMContentLoaded', () => {
                     return;
                 }
                 const formData = new FormData();
-                formData.append('_subject', `Solicitud de Cotizacion: ${d.servicio} - ${d.empresa || d.nombre}`);
+                formData.append('_subject', `Nueva cotización: ${d.servicio} (${d.empresa || d.nombre})`);
                 formData.append('_replyto', d.email);
-                formData.append('nombre', d.nombre);
-                formData.append('empresa', d.empresa || 'Particular / No especificada');
-                formData.append('telefono', d.telefono);
-                formData.append('email', d.email);
-                formData.append('servicio', d.servicio);
-                formData.append('ubicacion', d.ubicacion || 'No especificada');
-                formData.append('mensaje', d.mensaje);
+                formData.append('Nombre', d.nombre);
+                formData.append('Empresa', d.empresa || 'Particular / No especificada');
+                formData.append('Teléfono', d.telefono);
+                formData.append('Correo', d.email);
+                formData.append('Especialidad', d.servicio);
+                formData.append('Ubicación', d.ubicacion || 'No especificada');
+                formData.append('Detalle del proyecto', d.mensaje);
 
                 const response = await fetch('https://formspree.io/f/mvkrgana', {
                     method: 'POST',
@@ -567,8 +567,12 @@ document.addEventListener('DOMContentLoaded', () => {
                     quoteForm.reset();
                 } else {
                     console.error('Formspree response error:', response.status, result);
+                    const hasEmailError = Array.isArray(result.errors) &&
+                        result.errors.some((err) => err.field === 'email' || err.field === '_replyto');
                     showQuoteStatus(
-                        'No se pudo enviar el correo en este momento. Podés enviarnos tu consulta directamente con el botón de WhatsApp.',
+                        hasEmailError
+                            ? 'Revisá que el correo electrónico ingresado sea válido.'
+                            : 'No se pudo enviar el correo en este momento. Podés enviarnos tu consulta directamente con el botón de WhatsApp.',
                         true
                     );
                 }
