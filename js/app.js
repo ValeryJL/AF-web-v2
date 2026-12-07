@@ -545,17 +545,15 @@ document.addEventListener('DOMContentLoaded', () => {
                 const formData = new FormData();
                 formData.append('_subject', `Solicitud de Cotizacion: ${d.servicio} - ${d.empresa || d.nombre}`);
                 formData.append('_replyto', d.email);
-                formData.append('_template', 'box');
-                formData.append('_captcha', 'false');
-                formData.append('Nombre', d.nombre);
-                formData.append('Empresa', d.empresa || 'Particular / No especificada');
-                formData.append('Telefono', d.telefono);
-                formData.append('Email', d.email);
-                formData.append('Especialidad', d.servicio);
-                formData.append('Ubicacion', d.ubicacion || 'No especificada');
-                formData.append('Detalle', d.mensaje);
+                formData.append('nombre', d.nombre);
+                formData.append('empresa', d.empresa || 'Particular / No especificada');
+                formData.append('telefono', d.telefono);
+                formData.append('email', d.email);
+                formData.append('servicio', d.servicio);
+                formData.append('ubicacion', d.ubicacion || 'No especificada');
+                formData.append('mensaje', d.mensaje);
 
-                const response = await fetch('https://formsubmit.co/ajax/contacto@afconstrucciones.ar', {
+                const response = await fetch('https://formspree.io/f/mvkrgana', {
                     method: 'POST',
                     headers: {
                         'Accept': 'application/json'
@@ -564,22 +562,18 @@ document.addEventListener('DOMContentLoaded', () => {
                 });
 
                 const result = await response.json().catch(() => ({}));
-                if (response.ok && (result.success === true || result.success === 'true')) {
+                if (response.ok) {
                     showQuoteStatus('¡Solicitud enviada con éxito! Nos pondremos en contacto a la brevedad.');
                     quoteForm.reset();
-                } else if (result.message && result.message.toLowerCase().includes('activ')) {
-                    showQuoteStatus(
-                        '¡Casi listo! Se envió un correo de activación por única vez a contacto@afconstrucciones.ar. Hacé clic en "Activate Form" dentro de ese mail para habilitar los envíos directos.'
-                    );
                 } else {
-                    console.error('FormSubmit response error:', response.status, result);
+                    console.error('Formspree response error:', response.status, result);
                     showQuoteStatus(
                         'No se pudo enviar el correo en este momento. Podés enviarnos tu consulta directamente con el botón de WhatsApp.',
                         true
                     );
                 }
             } catch (err) {
-                console.error('FormSubmit network/CORS error:', err);
+                console.error('Formspree network error:', err);
                 showQuoteStatus(
                     'No se pudo conectar con el servidor de correo. Por favor usá el botón "Enviar por WhatsApp".',
                     true
