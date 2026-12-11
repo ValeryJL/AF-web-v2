@@ -79,11 +79,11 @@ Nos desempeñamos como aliado estratégico para:
   - Construcción civil de base y montaje de tanque de reserva de agua de 150 m³.
   - Servicios de mantenimiento preventivo y correctivo en electricidad, pintura y obras civiles.
 
-### Caso 4: Benito Roggio Ambiental (BRA)
-- **Ubicación**: Complejo Ambiental CEAMSE Norte 3 (Área Metropolitana de Buenos Aires) y Planta Mar del Plata.
+### Caso 4: Benito Roggio Ambiental (BRA) — Planta de Tratamiento de Gases en Relleno Sanitario
+- **Ubicación**: Complejo Ambiental CEAMSE Norte 3 (Área Metropolitana de Buenos Aires) y Planta de Relleno Sanitario Mar del Plata.
 - **Alcance técnico**:
-  - Montaje electromecánico y puesta en marcha de estación de quemador de gases en el complejo CEAMSE Norte 3.
-  - Montaje de infraestructura de quemador de gases para la planta de tratamiento de Mar del Plata.
+  - Montaje electromecánico y puesta en marcha de estación de quemador de gases en relleno sanitario en el complejo CEAMSE Norte 3.
+  - Montaje de infraestructura de planta de tratamiento y quemador de gases para el relleno sanitario de Mar del Plata.
   - Implementación, conexionado e instalación de sistemas de control avanzados provistos por John Zink.
 
 ### Caso 5: Grupo Estisol
